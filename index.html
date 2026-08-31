@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control de Millas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚗 Control de Millas</h1>
+            <p class="subtitle">Registra y controla el consumo de tu vehículo</p>
+        </header>
+
+        <main>
+            <!-- Formulario para agregar lectura -->
+            <section class="form-section">
+                <h2>Registrar Nueva Lectura</h2>
+                <form id="milasForm">
+                    <div class="form-group">
+                        <label for="fecha">Fecha:</label>
+                        <input type="date" id="fecha" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="millas">Millas/Kilómetros:</label>
+                        <input type="number" id="millas" placeholder="Ej: 45230" step="0.1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="combustible">Combustible (galones/litros):</label>
+                        <input type="number" id="combustible" placeholder="Ej: 15.5" step="0.1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="costo">Costo:</label>
+                        <input type="number" id="costo" placeholder="Ej: 75.50" step="0.01">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notas">Notas:</label>
+                        <textarea id="notas" placeholder="Observaciones adicionales..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Guardar Lectura</button>
+                </form>
+            </section>
+
+            <!-- Resumen y estadísticas -->
+            <section class="stats-section">
+                <h2>Estadísticas</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Millas Recorridas</h3>
+                        <p class="stat-value" id="totalMillas">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Combustible Usado</h3>
+                        <p class="stat-value" id="totalCombustible">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Consumo Promedio</h3>
+                        <p class="stat-value" id="promedioConsumo">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Costo Total</h3>
+                        <p class="stat-value" id="totalCosto">$0</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tabla de registros -->
+            <section class="records-section">
+                <div class="records-header">
+                    <h2>Historial de Lecturas</h2>
+                    <button id="btnExportar" class="btn btn-secondary">Exportar CSV</button>
+                </div>
+                
+                <div class="table-responsive">
+                    <table id="tablaMillas">
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Millas/Km</th>
+                                <th>Combustible</th>
+                                <th>Costo</th>
+                                <th>Diferencia</th>
+                                <th>Rendimiento</th>
+                                <th>Notas</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cuerpoTabla">
+                            <!-- Se llena dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <p id="mensajeVacio" class="mensaje-vacio">No hay registros. ¡Crea uno para comenzar!</p>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Control de Millas | Desarrollado con ❤️</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
