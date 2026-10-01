@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -335,7 +334,7 @@ function mostrarViajes(){
     const ts=tramosDe(v),pend=v.pendiente||ts.some(t=>t.millasInicio&&!t.millasFin);
     const ruta=ts.map(t=>`<li>${esc(t.origen||"?")} → ${esc(t.destino||"?")} · ${t.millasFin?Math.max(0,Number(t.millasFin)-Number(t.millasInicio)).toLocaleString("en-US")+" mi":"Pendiente"}</li>`).join("");
     return `<div class="trip" style="${pend?'border-color:#f59e0b':''}"><div class="trip-top"><div class="trip-title">${pend?'⚠️ ':''}${esc(v.origen||ts[0]?.origen||'Sin origen')} → ${esc(v.destino||ts.at(-1)?.destino||'Sin destino')}</div><div class="trip-miles" style="${pend?'color:#f59e0b':''}">${pend?'Pendiente · ':''}${Number(v.millasTotal||0).toLocaleString('en-US')} mi</div></div>
-      <div class="trip-details">📅 ${formatearFecha(v.fechaInicio)} → ${formatearFecha(v.fechaFin)} · 🚛 ${esc(v.tipoViaje||'Trabajo')}${v.referencia?`<br>📦 ${esc(v.referencia)}`:''}<ol class="legs-list">${ruta}</ol>${v.notas?`📝 ${esc(v.notas)}`:''}</div>
+      <div class="trip-details">📅 ${formatearFecha(v.fechaInicio)} → ${formatearFecha(v.fechaFin)} · 🚛 ${esc(v.tipoViaje||'Trabajo')}${v.referencia?`<br>📦 ${esc(v.referencia)}`:''}<br>🛞 Inicial: ${Number(v.millasInicio||ts[0]?.millasInicio||0).toLocaleString('en-US')} · Final: ${v.millasFin?Number(v.millasFin).toLocaleString('en-US'):'PENDIENTE'} · Total: ${Number(v.millasTotal||0).toLocaleString('en-US')} mi<ol class="legs-list">${ruta}</ol>${v.notas?`📝 ${esc(v.notas)}`:''}</div>
       <div class="trip-actions"><button class="dark" onclick="editarViaje('${v.id}')">✏️ Editar</button><button class="share" onclick="compartirUnViaje('${v.id}')">📲 Compartir</button><button class="danger" onclick="borrarViaje('${v.id}')">🗑️ Borrar</button></div></div>`;
   }).join("");
 }
